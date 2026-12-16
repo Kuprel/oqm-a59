@@ -56,7 +56,3 @@ All four dependency checks and the A59 kernel replay passed.
 An optional [Python cross-check](check_circuit.py) compares the recurrence with a direct expansion over the input, output and conjugate input spin strings, using the Gaussian covariance to evaluate each term. Run `python3 check_circuit.py` with the standard library. It checks 90 small cases to absolute tolerance $10^{-12}$, including $q>n$. The large witness is verified by inequalities in Lean.
 
 The editable [manuscript source](A59.tex) can be typeset with `tectonic A59.tex`. The supplied PDF also has running heads and page numbers.
-
-## Provenance
-
-OpenAI Codex selected this problem at the user's request, searched the literature, developed the proof, wrote the Lean formalization and numerical checks, ran verification and drafted the manuscript and submission materials. Independent assessment and catalogue status are for the reviewers to determine.

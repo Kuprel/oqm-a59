@@ -4,7 +4,7 @@
 \definecolor{ink}{HTML}{152938}
 \definecolor{accent}{HTML}{006A68}
 \hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
-  pdftitle={A finite-size reversal for depth-one QAOA},pdfauthor={Brett Kuprel, PhD}}
+  pdftitle={A finite-size reversal for depth-one QAOA},pdfauthor={Brett Kuprel}}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt plus 1pt minus 1pt}
@@ -22,7 +22,7 @@
 \setlength{\abovedisplayshortskip}{3pt}
 \setlength{\belowdisplayshortskip}{4pt}
 {\sffamily\bfseries\fontsize{21}{25}\selectfont A finite-size reversal for depth-one QAOA\par}
-{\sffamily\large Brett Kuprel, PhD\par}
+{\sffamily\large Brett Kuprel\par}
 {\sffamily\color{accent}Counterexample to \oqm\quad$\cdot$\quad 16 December 2026\par}
 \vspace{4pt}
 Khan, Boulebnane, Larson and Shaydulin conjectured that QAOA angles maximizing the thermodynamic energy density never do better at finite size. For the ordered-tuple model, that inequality can reverse even at depth one.
@@ -182,10 +182,10 @@ Each cost has variance $m/q$. Expanding $\langle X_A\rangle$ in the computationa
 \texttt{A59.nu\_eq\_energy} establishes the backward evaluation used in (1). The limit theorem is \texttt{A59.nuOne\_limit}. The strict gap and global optimality are proved in \texttt{A59.counterexample}. \texttt{A59.refutation} negates the universal depth-one inequality. The derivation in this appendix is on paper. The Lean proof begins with the exact disorder-averaged energy and has no hypotheses in its final counterexample.
 
 \par\endgroup
-\heading{Sources and provenance}
+\heading{Sources}
 {\small
 A. Khan, S. Boulebnane, J. Larson and R. Shaydulin, \emph{Finite-size corrections to the quantum approximate optimization algorithm on arbitrary order spin glasses}, \arx, equations (2), (5)--(9), (56)--(57), Sections II.A, II.H and IV.A. The catalogue target is \oqm.
 
-OpenAI Codex developed the argument, wrote the Lean files, ran the checks and prepared this note at the user's request. The result is a claim pending independent review.
+This result is pending independent review.
 }
 \end{document}
