@@ -1,0 +1,190 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.99in,bottom=1.00in,left=1.02in,right=1.02in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{152938}
+\definecolor{accent}{HTML}{006A68}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdftitle={A finite-size reversal for depth-one QAOA},pdfauthor={}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\newcommand{\heading}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{accent}#1}\par\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\arx}{\href{https://arxiv.org/abs/2612.19258v1}{arXiv:2612.19258v1}}
+\newcommand{\oqm}{\href{https://openquantumproblems.com/p/A59}{Open Quantum Problems A59}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+{\sffamily\bfseries\fontsize{21}{25}\selectfont A finite-size reversal for depth-one QAOA\par}
+{\sffamily\color{accent}Counterexample to \oqm\quad$\cdot$\quad 16 December 2026\par}
+\vspace{4pt}
+Khan, Boulebnane, Larson and Shaydulin conjectured that QAOA angles maximizing the thermodynamic energy density never do better at finite size. For the ordered-tuple model, that inequality can reverse even at depth one.
+
+\heading{Theorem}
+Fix $q=10^{12}$ and $n=15{,}400{,}000$. There exist real angles $\gamma,\beta$ such that
+\[
+   0<\nu_\infty(\gamma,\beta)
+   =\max_{g,a\in\mathbb R}\nu_\infty(g,a),
+   \qquad
+   \nu_n(\gamma,\beta)>\frac{101}{100}\,\nu_\infty(\gamma,\beta).
+\]
+Here $\nu_m$ denotes the mean energy per spin at depth one and $\nu_\infty=\lim_{m\to\infty}\nu_m$ with $q$ fixed. We use the cost Hamiltonian
+\[
+ C_m=(q m^{q-1})^{-1/2}
+       \sum_{T\in [m]^q} J_T Z_{T_1}\cdots Z_{T_q},
+ \qquad J_T\ \text{independent standard real Gaussians}.
+\]
+Each ordered tuple may repeat sites, as specified in Section II.A of \arx. This matters for $q>n$. Repeated Pauli factors cancel in pairs. Only the sites occurring an odd number of times contribute to a given term.
+
+\heading{1\quad Exact depth-one formula}
+Draw $q$ sites independently and uniformly from $[m]$. Let $K$ count the sites of odd multiplicity. Starting at zero, the count moves from $j$ to $j-1$ with probability $j/m$ and to $j+1$ otherwise. Set $x=2\beta$ and
+\[
+ h_m(d)=\exp\!\left\{-\frac{\gamma^2m}{q}
+                \left[1-(1-2d/m)^q\right]\right\},\qquad
+ W_m(j)=\sum_{d=0}^j {j\choose d}(\cos x)^{j-d}(\ii\sin x)^d h_m(d).
+\]
+Equations (56) and (57) of the paper give, after conjugating the moment,
+\begin{equation}
+ \nu_m(\gamma,\beta)=\frac{2\gamma}{q}\,F_m,\qquad
+ F_m=\E\,\im W_m(K).
+\end{equation}
+For fixed $q$, the chance of any repeated draw tends to zero and $h_m(d)\to e^{-2\gamma^2d}$. The sums have fixed finite length, so the binomial theorem gives
+\begin{equation}
+ \nu_\infty(\gamma,\beta)=\frac{2\gamma}{q}\,F_\infty,\qquad
+ F_\infty=\im z^q,\qquad z=\cos x+\ii e^{-2\gamma^2}\sin x .
+\end{equation}
+Lean starts with the paper's exact formula. Page 4 gives a separate derivation from the circuit and describes the verification scope.
+
+\newpage
+\heading{2\quad A global optimum and its location}
+Write $b=4\gamma^2$, $z=r e^{\ii u}$ and $D=1+(e^b-1)\sin^2 u=\cos^2 u+e^b\sin^2u$.
+Then $r^2D=1$, so
+\[
+     (q\nu_\infty)^2=S(b,u):=\frac{b\sin^2(qu)}{D^q}.
+\]
+For fixed $b\ge0$, reduce $u$ modulo $\pi$ and reflect into $[0,\pi/2]$. For $u>\pi/(2q)$, moving to $\pi/(2q)$ makes the sine squared one and can only decrease the denominator. Thus we can maximize on $b\ge0$, $0\le u\le\pi/(2q)$.
+
+This maximum exists. For $b>0$, the addition formula gives $|\sin(qu)|\le q|\sin u|$. Using $D^q\ge D\ge e^b\sin^2 u$ gives $S\le bq^2 e^{-b}\le4q^2/b$ uniformly in $u$. The value at $(1,\pi/(2q))$ is positive. Continuity on a sufficiently large compact rectangle therefore gives a global maximum with $b,u>0$.
+
+Put $t=qu$. The maximizer is also global over unrestricted $u$, so both partial derivatives vanish. Since $\sin t>0$, logarithmic differentiation gives
+\[
+ 0=\frac1b-q\frac{e^b\sin^2 u}{D},
+ \qquad 0=2q\cot t-2q\frac{(e^b-1)\sin u\cos u}{D}.
+\]
+Equivalently,
+\begin{equation}
+ D=bq e^b\sin^2u,\qquad
+ D\cos t=(e^b-1)\sin u\cos u\sin t .
+\end{equation}
+Taking $\gamma=\sqrt b/2$, $r=D^{-1/2}$ and $x=\arcsin(e^{b/2}r\sin u)$ realizes these parameters since $\cos x=r\cos u\ge0$. The reconstructed $z$ has argument $u$. Since $\gamma$ and $\sin t$ are positive, this choice gives $\nu_\infty>0$, so it maximizes the original signed objective. In particular,
+\begin{equation}
+ b q\sin^2 x=1,\qquad b\cos t\le 1.
+\end{equation}
+For the second bound, substitute the first identity of (3) into the second and use $\sin t\le q\sin u$ and $\cos u\le 1$.
+
+\heading{3\quad Rational bounds at the maximizer}
+All decimals below denote exact rationals. The estimates $2.7<e<2.72$ give
+$1000<e^{23}<10^{10}$, $e^{25}>6\cdot10^{10}$ and $e^4<60$.
+Since $\sin u\le u<2/q$, the first equation of (3) and $D\ge1$ imply $b e^b>q/4$, forcing $b>23$.
+
+If $b\ge25$, then $0\le\cos t\le1/25$ by (4), hence $q^2\sin^2u\ge\sin^2 t>0.9$. Equation (3) would give
+\[
+  1\ge\cos^2u=(bq-1)e^b\sin^2u
+      >(25q-1)\,(6\cdot10^{10})\,\frac{0.9}{q^2}>1 .
+\]
+Thus $23<b<25$. Also $q(D-1)=D(1-e^{-b})/b>0.999/25$.
+Bernoulli's inequality yields
+\begin{equation}
+ D^q\ge 1+q(D-1)>1.03996,\qquad
+ 0<F_\infty\le 1/\sqrt{1.03996}<0.981 .
+\end{equation}
+
+\newpage
+\heading{4\quad Finite energy at the optimal angles}
+The first identity in (4) implies
+\[
+ \frac1{5{,}000{,}000}<\sin x<\frac1{4{,}795{,}000}.
+\]
+Since $2x/\pi\le\sin x$ on $[0,\pi/2]$, we get $x<10^{-6}$. Now
+$x-x^3/6\le\sin x\le x$ and $3.14<\pi<3.15$ give
+\begin{equation}
+ \frac1{5{,}000{,}000}<x<\frac1{4{,}790{,}000},\qquad
+ |nx/2-\pi/2|<0.04,\qquad nx<4 .
+\end{equation}
+These angles depend only on $q$. We now take $m=n=15{,}400{,}000$ in (1).
+With the factors $h_n(d)$ replaced by one, $W_n(j)$ becomes $e^{\ii jx}$.
+For $0\le d\le j\le n$, evenness of $q$ gives $0\le(1-2d/n)^q\le1$. Thus
+$0\le 1-h_n(d)\le\gamma^2 n/q$. The triangle inequality gives the uniform bound
+\begin{align*}
+ |W_n(j)-e^{\ii jx}|
+ &\le \frac{\gamma^2n}{q}(|\sin x|+|\cos x|)^j
+ \le \frac{\gamma^2n}{q}\,e^{nx}
+ < \frac{25n}{4q}\cdot60=0.005775.
+\end{align*}
+To control the phase, let $K_k$ count the odd sites after $k$ draws and put $L_k=n-2K_k$. Conditionally on $L_k=\ell$, the next value is $\ell-2$ with probability $(n+\ell)/(2n)$ and $\ell+2$ otherwise. Consequently
+\[
+  \E[L_{k+1}^2\mid L_k]=(1-4/n)L_k^2+4,\qquad
+  \E L_q^2=n+(n^2-n)(1-4/n)^q\le2n .
+\]
+The second identity follows by iterating from $L_0=n$.
+Here $(1-4/n)^q\le e^{-4q/n}<1/n$ since $4q/n>46$ and $e^{46}>2^{46}>n$.
+Using $1-\cos y\le y^2/2$ and $(a-b)^2/2\le a^2+b^2$ yields
+\[
+  1-\sin(jx)\le (nx/2-\pi/2)^2+\tfrac14 x^2(n-2j)^2 .
+\]
+Averaging at $j=K_q$ and applying (6), we obtain
+\begin{equation}
+ F_n>1-0.005775-0.04^2-\frac{2n}{4(4{,}790{,}000)^2}>0.992 .
+\end{equation}
+Equations (5) and (7) prove the theorem, since $0.992>1.01\cdot0.981$ and both energies have the same positive prefactor $2\gamma/q$.\hfill$\square$
+
+\heading{Why the finite system wins}
+At fixed $q$ and $m\to\infty$, almost every tuple visits $q$ distinct sites. At the chosen finite size, many visits cancel and about $n/2$ sites remain. Their total phase is near $\pi/2$, where the sine is largest. Meanwhile $n/q$ is small enough to keep the Gaussian damping weak. The proof uses this regime only for the finite member of a fixed-$q$ sequence.
+
+\newpage
+\heading{Appendix\quad From the circuit to (1)}
+Write $\alpha=(qm^{q-1})^{-1/2}$, $Z_T=\prod_{a=1}^q Z_{T_a}$,
+$U=e^{-\ii\beta\sum_i X_i}$ and $|\phi\rangle=e^{-\ii\gamma C_m}|+\rangle^{\otimes m}$.
+For $B_T=U^\dagger Z_T U$ let $\langle B\rangle=\langle\phi|B|\phi\rangle$.
+Then
+\[
+ \nu_m=\frac{\alpha}{m}\sum_T\E_J[J_T\langle B_T\rangle].
+\]
+All $Z_T$ commute. The matrix elements and their first derivatives are bounded, so Gaussian integration by parts gives
+\[
+ \E_J[J_T\langle B_T\rangle]
+ =\ii\alpha\gamma\,\E_J\langle Z_TB_T-B_TZ_T\rangle
+ =2\alpha\gamma\,\im\E_J\langle B_T Z_T\rangle.
+\]
+For $S(T)$ the set of sites of odd multiplicity, the Pauli identities give
+\[
+ B_T Z_T=\prod_{i\in S(T)}(\cos x\,I+\ii\sin x\, X_i).
+\]
+If $A\subseteq S(T)$ has $d$ sites, the product $X_A$ flips those spins.
+For any configuration $\sigma$ and its flip $\sigma^A$, summing the independent tuple variances gives
+\[
+ \operatorname{Cov}\big(C_m(\sigma),C_m(\sigma^A)\big)
+ =\frac{m}{q}\left(\frac1m\sum_i\sigma_i\sigma_i^A\right)^q
+ =\frac{m}{q}(1-2d/m)^q .
+\]
+Each cost has variance $m/q$. Expanding $\langle X_A\rangle$ in the computational basis averages the phases of the differences of these costs. Their Gaussian characteristic function gives $\E_J\langle X_A\rangle=h_m(d)$. Expanding the product and using $\alpha^2m^q/m=1/q$ gives (1) with $K=|S(T)|$ for a uniform ordered tuple.
+
+\heading{What Lean checks}
+\begingroup\raggedright
+\texttt{A59.nu} implements the forward recurrence and signed moment in (56)--(57).
+\texttt{A59.nu\_eq\_energy} establishes the backward evaluation used in (1). The limit theorem is \texttt{A59.nuOne\_limit}. The strict gap and global optimality are proved in \texttt{A59.counterexample}. \texttt{A59.refutation} negates the universal depth-one inequality. The derivation in this appendix is on paper. The Lean proof begins with the exact disorder-averaged energy and has no hypotheses in its final counterexample.
+
+\par\endgroup
+\heading{Sources and provenance}
+{\small
+A. Khan, S. Boulebnane, J. Larson and R. Shaydulin, \emph{Finite-size corrections to the quantum approximate optimization algorithm on arbitrary order spin glasses}, \arx, equations (2), (5)--(9), (56)--(57), Sections II.A, II.H and IV.A. The catalogue target is \oqm.
+
+OpenAI Codex developed the argument, wrote the Lean files, ran the checks and prepared this note at the user's request. The result is a claim pending independent review.
+}
+\end{document}
