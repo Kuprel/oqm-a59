@@ -1,0 +1,20 @@
+A59 smaller witness, local verification on 17 December 2026
+Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+Mathlib db584cd6d46c92f209a44c0f1c829460d327499d
+Base project Kuprel/oqm-a59 at 4978282145afb335de1c32c5df62867ca87effef
+Smaller.lean SHA-256 9945ad10634ccc4326d91e40aa142a15c813d40f36124da112dacd90a6baafc8
+
+$ export LEAN_NUM_THREADS=2
+$ lake build A59
+Build completed successfully (2234 jobs).
+
+$ lake env lean -o .lake/build/lib/lean/Smaller.olean Smaller.lean
+A59.Smaller.counterexample :
+  ∃ γ β,
+    0 < nuOne 150000 γ β ∧
+      (∀ (γ' β' : ℝ), nuOne 150000 γ' β' ≤ nuOne 150000 γ β) ∧ 251 / 250 * nuOne 150000 γ β < nu 150000 3500 γ β
+'A59.Smaller.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lake env leanchecker -v Smaller
+replaying Smaller
+Exit status 0

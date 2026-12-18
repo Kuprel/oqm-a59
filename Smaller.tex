@@ -1,0 +1,110 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.99in,bottom=1.00in,left=1.02in,right=1.02in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{152938}
+\definecolor{accent}{HTML}{006A68}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdftitle={A smaller depth-one QAOA counterexample},pdfauthor={Brett Kuprel, PhD}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\newcommand{\heading}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{accent}#1}\par\nobreak}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\prooflink}{\href{https://github.com/Kuprel/oqm-a59/blob/4978282145afb335de1c32c5df62867ca87effef/output/pdf/A59.pdf}{original proof}}
+\newcommand{\scan}{\href{https://github.com/jpbruneton/open_quantum_problems/issues/142\#issuecomment-7814372387}{numerical scan by jpbruneton}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+{\sffamily\bfseries\fontsize{21}{25}\selectfont A smaller depth-one QAOA counterexample\par}
+{\sffamily\large Brett Kuprel, PhD\par}
+{\sffamily\color{accent}Addendum to \href{https://openquantumproblems.com/p/A59}{Open Quantum Problems A59}\quad$\cdot$\quad 17 December 2026\par}
+\vspace{3pt}
+The \scan{} suggested that the finite-size reversal persists at much smaller spin order. Here we certify a gain above $0.4\%$ at those parameters. The key is to retain the main Gaussian damping factor when estimating the finite energy.
+
+\heading{Theorem}
+Fix $q=150{,}000$ and $n=3{,}500$ in the ordered-tuple pure Gaussian spin glass of
+\href{https://arxiv.org/abs/2612.19258v1}{Khan et al.} Let $\nu_m$ be the expected energy per spin at depth one and $\nu_\infty$ its limit as $m\to\infty$ at fixed $q$ and angles. There exist real $\gamma,\beta$ such that
+\[
+  0<\nu_\infty(\gamma,\beta)=\max_{g,a\in\mathbb R}\nu_\infty(g,a),
+  \qquad
+  \nu_n(\gamma,\beta)>\frac{251}{250}\,\nu_\infty(\gamma,\beta).
+\]
+Sites can repeat in a tuple. This example still has $q>n$ and leaves the case $n\ge q$ open.
+
+\heading{1\quad Locating the thermodynamic maximizer}
+Write $b=4\gamma^2$, $x=2\beta$ and $u=\arg(\cos x+\ii e^{-b/2}\sin x)$. Section 2 of the \prooflink{} reduces the unrestricted optimization to
+\[
+ (q\nu_\infty)^2=\frac{b\sin^2 t}{D^q},\qquad
+ t=qu,\quad D=1+(e^b-1)\sin^2 u .
+\]
+For each positive integer $q$ it gives a global maximizer of the signed energy with
+$\gamma>0$, $0<x\le\pi/2$ and $0<t\le\pi/2$. This lets us bound the angles for the new $q$ without assuming any numerical optimizer. Write $y=q\sin u$. The stationarity equations give
+\[
+  D=b e^b y^2/q,\qquad b y\cos t=(1-e^{-b})\cos u\sin t,\qquad bq\sin^2 x=1 .
+\]
+All decimal bounds are rational. Since $u<0.000011$, the estimates $\cos u\ge 1-u^2/2$
+and $u-u^3/6\le\sin u\le u$ give $\cos u>0.9999$ and $t-10^{-6}<y\le t<1.571$.
+We use $e^8>2000$, $e^{8.7}<6500$ and $e^{8.94}>7600$,
+which follow from $2.7182<e<2.72$ and $e^s\ge1+s$ at $s=0.3,-0.06$.
+
+If $b\le8.7$, then $1\le D<8.7\cdot6500\cdot1.571^2/q<1$. Thus $b>8.7$.
+Since $\sin t\le y$, we have $\cos t\le1/b<0.115<\sin(0.12)$, so $t>\pi/2-0.12$ and $y>1.45$.
+If $b\ge8.94$, then $\cos t\le1/(8.94\cdot1.45)<0.078<\sin(0.08)$. Hence $y>1.49$, giving
+\[
+  1\ge\cos^2u=(bq-1)e^b(y/q)^2>(8.94q-1)\cdot7600\cdot(1.49/q)^2>1 .
+\]
+We conclude $8.7<b<8.94$. Also $\sin t>0.99$, so
+$b y\cos t>0.999\cdot0.9999\cdot0.99$.
+Using $y<1.571$ gives $\cos t>0.069$. Now $\cos t\le\pi/2-t$ implies $y\le t<1.502$.
+Substitution into the same inequality gives $\cos t>0.073$.
+
+\newpage
+\heading{2\quad An upper bound on the limit}
+Normalize by $F_m=q\nu_m/(2\gamma)$, and likewise for the limit. Section 2 of the \prooflink{} gives $F_\infty=\sin t/D^{q/2}$. The first stationarity equation yields
+\[
+ q\log D\ge q(1-1/D)=\frac{1-e^{-b}}{b}>\frac{0.999}{8.94}>0.11174.
+\]
+Thus $D^q>1+0.11174+0.11174^2/2>1.11798$, so
+$F_\infty^2<(1-0.073^2)/1.11798<0.94325^2$.
+
+\heading{3\quad A uniform estimate for the damping}
+Draw $q$ sites uniformly and independently from $[n]$. Let $K$ count sites of odd multiplicity. By equations (56) and (57) of \href{https://arxiv.org/pdf/2612.19258v1\#page=8}{Khan et al.}, $F_n=\E\,\im W(K)$, where
+\[
+ W(j)=\sum_{d=0}^j {j\choose d}(\cos x)^{j-d}(\ii\sin x)^d e^{-a(1-r_d^q)},
+ \qquad a=\gamma^2 n/q,\quad r_d=1-2d/n.
+\]
+Set $H=e^{-a}$. Since $a<0.05215$, $H\ge(1-0.05215/16)^{16}>0.9491$.
+Only odd $d$ contribute to the imaginary part. Both $0$ and $n$ are even, so for every contributing term
+\[
+ 0\le r_d^q\le(1-2/n)^q\le e^{-2q/n}<10^{-9},\qquad
+ 0\le e^{-a(1-r_d^q)}-H\le a r_d^q.
+\]
+The last inequality uses the derivative bound $e^s\le 1$ for $s\le 0$.
+From $bq\sin^2x=1$ we get $0.0008635<\sin x<0.000879$.
+Using $2x/\pi\le\sin x$ and then $x-x^3/6\le\sin x$ gives $0.0008635<x<0.00088$.
+The binomial theorem therefore gives, for $0\le j\le n$,
+\[
+ \big|\im W(j)-H\sin(jx)\big|\le10^{-9}(|\cos x|+|\sin x|)^j
+ \le10^{-9}e^{nx}<10^{-6}.
+\]
+
+\heading{4\quad A lower bound at finite size}
+Write $L=n-2K$ and $\delta=nx/2-\pi/2$, so $|\delta|<0.06$. Expand
+$\sin(Kx)=\cos(\delta-xL/2)\ge 1-(\delta-xL/2)^2/2$. Keeping the linear term gives
+\[
+ F_n\ge 0.94739+c\,\E L-\frac{0.00088^2}{8}\E L^2,\qquad c=H\delta x/2>-1.
+\]
+Here $0.9491(1-0.06^2/2)-10^{-6}>0.94739$. Each draw flips one site's parity sign. A single sign has mean $(1-2/n)^q$ and the product of two distinct signs has mean $(1-4/n)^q$. Thus
+\[
+ 0\le\E L=n(1-2/n)^q<3.5\cdot10^{-6},\quad
+ \E L^2=n+(n^2-n)(1-4/n)^q<3501 .
+\]
+It follows that $F_n>0.94703>(251/250)\cdot0.94325>(251/250)F_\infty$.\hfill$\square$
+
+{\small\raggedright\textbf{Verification.} The local Lean theorem \texttt{A59.Smaller.counterexample} starts at the exact energy formula. The circuit derivation is in the original appendix. OpenAI Codex helped develop the argument, formalize it and draft this addendum.\par}
+\end{document}

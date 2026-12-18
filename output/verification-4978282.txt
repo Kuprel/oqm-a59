@@ -1,0 +1,53 @@
+Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+✔ [2224/2234] Built A59.Model (24s)
+✔ [2225/2234] Built A59.Limit (22s)
+✔ [2226/2234] Built A59.Formula (22s)
+✔ [2227/2234] Built A59.Maximum (13s)
+✔ [2228/2234] Built A59.Finite (13s)
+✔ [2229/2234] Built A59.Stationary (11s)
+✔ [2230/2234] Built A59.Polar (12s)
+✔ [2231/2234] Built A59.Bounds (13s)
+✔ [2232/2234] Built A59.Witness (17s)
+ℹ [2233/2234] Built A59 (9.6s)
+info: A59.lean:86:0: 'A59.nuOne_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: A59.lean:87:0: 'A59.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: A59.lean:88:0: 'A59.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2234 jobs).
+def A59.nu : ℕ → ℕ → ℝ → ℝ → ℝ :=
+fun q n γ β => -2 * γ * (A59.M q γ β (1 / ↑n)).im
+def A59.M : ℕ → ℝ → ℝ → ℝ → ℂ :=
+fun q γ β w => ↑(1 / ↑q) * ∑ j ∈ Finset.range (q + 1), A59.Mj q γ β w j * ↑(A59.P w q j)
+def A59.Mj : ℕ → ℝ → ℝ → ℝ → ℕ → ℂ :=
+fun q γ β w j =>
+  ∑ d ∈ Finset.range (j + 1),
+    ↑(j.choose d) * ↑(Real.cos (2 * β)) ^ (j - d) * (-Complex.I * ↑(Real.sin (2 * β))) ^ d *
+      ↑(Real.exp (-(γ ^ 2 / w) * (1 / ↑q - (1 - 2 * ↑d * w) ^ q / ↑q)))
+def A59.nuOne : ℕ → ℝ → ℝ → ℝ :=
+fun q γ β => Filter.atTop.limUnder fun n => A59.nu q n γ β
+A59.nuOne_limit {q : ℕ} (hq : 0 < q) (γ β : ℝ) :
+  Filter.Tendsto (fun n => A59.nu q n γ β) Filter.atTop (nhds (A59.nuOne q γ β))
+A59.counterexample :
+  ∃ γ β,
+    0 < A59.nuOne 1000000000000 γ β ∧
+      (∀ (γ' β' : ℝ), A59.nuOne 1000000000000 γ' β' ≤ A59.nuOne 1000000000000 γ β) ∧
+        101 / 100 * A59.nuOne 1000000000000 γ β < A59.nu 1000000000000 15400000 γ β
+A59.refutation :
+  ¬∀ (q : ℕ),
+      3 ≤ q →
+        ∀ (γ β : ℝ),
+          (∀ (γ' β' : ℝ), A59.nuOne q γ' β' ≤ A59.nuOne q γ β) → ∀ (n : ℕ), 1 ≤ n → A59.nu q n γ β ≤ A59.nuOne q γ β
+'A59.nu_eq_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A59.nuOne_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A59.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A59.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying A59.Finite
+replaying A59.Model
+replaying A59.Bounds
+replaying A59.Maximum
+replaying A59.Stationary
+replaying A59.Formula
+replaying A59.Witness
+replaying A59.Limit
+replaying A59.Polar
+replaying A59
+All four dependency checks and the A59 kernel replay passed.

@@ -1,0 +1,68 @@
+90 direct circuit checks passed. Maximum absolute difference 1.25e-16
+Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+✔ [2224/2235] Built A59.Model (6.0s)
+✔ [2225/2235] Built A59.Limit (2.6s)
+✔ [2226/2235] Built A59.Formula (2.6s)
+✔ [2227/2235] Built A59.Maximum (3.1s)
+✔ [2228/2235] Built A59.Finite (3.1s)
+✔ [2229/2235] Built A59.Stationary (2.8s)
+✔ [2230/2235] Built A59.Polar (4.8s)
+✔ [2231/2235] Built A59.Bounds (4.0s)
+✔ [2232/2235] Built A59.Witness (3.2s)
+ℹ [2233/2235] Built A59 (2.7s)
+info: A59.lean:86:0: 'A59.nuOne_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: A59.lean:87:0: 'A59.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: A59.lean:88:0: 'A59.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2234/2235] Built Smaller (14s)
+info: Smaller.lean:404:0: A59.Smaller.counterexample :
+  ∃ γ β,
+    0 < nuOne 150000 γ β ∧
+      (∀ (γ' β' : ℝ), nuOne 150000 γ' β' ≤ nuOne 150000 γ β) ∧ 251 / 250 * nuOne 150000 γ β < nu 150000 3500 γ β
+info: Smaller.lean:405:0: 'A59.Smaller.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2235 jobs).
+def A59.nu : ℕ → ℕ → ℝ → ℝ → ℝ :=
+fun q n γ β => -2 * γ * (A59.M q γ β (1 / ↑n)).im
+def A59.M : ℕ → ℝ → ℝ → ℝ → ℂ :=
+fun q γ β w => ↑(1 / ↑q) * ∑ j ∈ Finset.range (q + 1), A59.Mj q γ β w j * ↑(A59.P w q j)
+def A59.Mj : ℕ → ℝ → ℝ → ℝ → ℕ → ℂ :=
+fun q γ β w j =>
+  ∑ d ∈ Finset.range (j + 1),
+    ↑(j.choose d) * ↑(Real.cos (2 * β)) ^ (j - d) * (-Complex.I * ↑(Real.sin (2 * β))) ^ d *
+      ↑(Real.exp (-(γ ^ 2 / w) * (1 / ↑q - (1 - 2 * ↑d * w) ^ q / ↑q)))
+def A59.nuOne : ℕ → ℝ → ℝ → ℝ :=
+fun q γ β => Filter.atTop.limUnder fun n => A59.nu q n γ β
+A59.nu_eq_energy (q n : ℕ) (γ β : ℝ) : A59.nu q n γ β = A59.energy q n γ β
+A59.nuOne_limit {q : ℕ} (hq : 0 < q) (γ β : ℝ) :
+  Filter.Tendsto (fun n => A59.nu q n γ β) Filter.atTop (nhds (A59.nuOne q γ β))
+A59.counterexample :
+  ∃ γ β,
+    0 < A59.nuOne 1000000000000 γ β ∧
+      (∀ (γ' β' : ℝ), A59.nuOne 1000000000000 γ' β' ≤ A59.nuOne 1000000000000 γ β) ∧
+        101 / 100 * A59.nuOne 1000000000000 γ β < A59.nu 1000000000000 15400000 γ β
+A59.Smaller.counterexample :
+  ∃ γ β,
+    0 < A59.nuOne 150000 γ β ∧
+      (∀ (γ' β' : ℝ), A59.nuOne 150000 γ' β' ≤ A59.nuOne 150000 γ β) ∧
+        251 / 250 * A59.nuOne 150000 γ β < A59.nu 150000 3500 γ β
+A59.refutation :
+  ¬∀ (q : ℕ),
+      3 ≤ q →
+        ∀ (γ β : ℝ),
+          (∀ (γ' β' : ℝ), A59.nuOne q γ' β' ≤ A59.nuOne q γ β) → ∀ (n : ℕ), 1 ≤ n → A59.nu q n γ β ≤ A59.nuOne q γ β
+'A59.nu_eq_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A59.nuOne_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A59.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A59.Smaller.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A59.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Smaller
+replaying A59.Finite
+replaying A59.Model
+replaying A59.Bounds
+replaying A59.Maximum
+replaying A59.Stationary
+replaying A59.Formula
+replaying A59.Witness
+replaying A59.Limit
+replaying A59.Polar
+replaying A59
+All five dependency checks and kernel replay for both A59 witnesses passed.
